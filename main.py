@@ -10,6 +10,8 @@ LINE = (
 
 
 def main() -> int:
+    # The gate takes one line of 1-180 characters; refuse to write anything else.
+    assert 1 <= len(LINE) <= 180 and "\n" not in LINE
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
